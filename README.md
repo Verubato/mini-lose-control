@@ -16,6 +16,12 @@ Feedback and feature requests are more than welcome!
 
 [Discord](https://discord.gg/UruPTPHHxK)
 
+## Screenshots
+
+![MiniLoseControl screenshot](https://raw.githubusercontent.com/Verubato/mini-lose-control/main/assets/Screenshots/Icon.png)
+
+![MiniLoseControl screenshot](https://raw.githubusercontent.com/Verubato/mini-lose-control/main/assets/Screenshots/Settings.png)
+
 ## Download
 
 Available on [CurseForge](https://www.curseforge.com/wow/addons/minilosecontrol).
