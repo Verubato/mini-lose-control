@@ -16,6 +16,7 @@ local dbDefaults = {
 	IconSize = 64,
 	ShowNumbers = true,
 	ShowSwipe = true,
+	ShowSilverBorder = true,
 	ShowBorder = false,
 	BorderColor = {
 		R = 0,
@@ -94,9 +95,39 @@ function M:Init()
 
 	swipeChk:SetPoint("LEFT", numbersChk, "LEFT", columnWidth, 0)
 
+	local silverChk = mini:Checkbox({
+		Parent = panel,
+		LabelText = "Silver border",
+		Tooltip = "Keeps the silver border Blizzard draws on its icons.",
+		GetValue = function()
+			return db.ShowSilverBorder
+		end,
+		SetValue = function(enabled)
+			db.ShowSilverBorder = enabled
+			addon:Refresh()
+		end,
+	})
+
+	silverChk:SetPoint("TOPLEFT", numbersChk, "BOTTOMLEFT", 0, -verticalSpacing)
+
+	local hideBlizzardChk = mini:Checkbox({
+		Parent = panel,
+		LabelText = "Hide Blizzard's alert",
+		Tooltip = "Hides the game's own loss of control alert.",
+		GetValue = function()
+			return db.HideBlizzardAlert
+		end,
+		SetValue = function(enabled)
+			db.HideBlizzardAlert = enabled
+			addon:Refresh()
+		end,
+	})
+
+	hideBlizzardChk:SetPoint("LEFT", silverChk, "LEFT", columnWidth, 0)
+
 	local borderChk = mini:Checkbox({
 		Parent = panel,
-		LabelText = "Show border",
+		LabelText = "Coloured border",
 		Tooltip = "Draws a thin border around the icon.",
 		GetValue = function()
 			return db.ShowBorder
@@ -107,7 +138,7 @@ function M:Init()
 		end,
 	})
 
-	borderChk:SetPoint("TOPLEFT", numbersChk, "BOTTOMLEFT", 0, -verticalSpacing)
+	borderChk:SetPoint("TOPLEFT", silverChk, "BOTTOMLEFT", 0, -verticalSpacing)
 
 	local borderSwatch = mini:ColorSwatch({
 		Parent = panel,
@@ -127,21 +158,6 @@ function M:Init()
 
 	borderSwatch:SetPoint("LEFT", borderChk, "LEFT", columnWidth, 0)
 
-	local hideBlizzardChk = mini:Checkbox({
-		Parent = panel,
-		LabelText = "Hide Blizzard's alert",
-		Tooltip = "Hides the game's own loss of control alert.",
-		GetValue = function()
-			return db.HideBlizzardAlert
-		end,
-		SetValue = function(enabled)
-			db.HideBlizzardAlert = enabled
-			addon:Refresh()
-		end,
-	})
-
-	hideBlizzardChk:SetPoint("TOPLEFT", borderChk, "BOTTOMLEFT", 0, -verticalSpacing)
-
 	local sizeSlider = mini:Slider({
 		Parent = panel,
 		LabelText = "Icon size",
@@ -158,7 +174,7 @@ function M:Init()
 		end,
 	})
 
-	sizeSlider.Slider:SetPoint("TOPLEFT", hideBlizzardChk, "BOTTOMLEFT", 0, -verticalSpacing - mini.SliderChipOverhang)
+	sizeSlider.Slider:SetPoint("TOPLEFT", borderChk, "BOTTOMLEFT", 0, -verticalSpacing - mini.SliderChipOverhang)
 
 	mini:RegisterSlashCommand(category, panel, {
 		"/minilosecontrol",

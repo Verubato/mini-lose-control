@@ -293,7 +293,7 @@ fw.describe("MiniLoseControl - options", function()
 		Build()
 	end)
 
-	fw.it("starts with numbers, a swipe, and no border", function()
+	fw.it("starts with numbers, a swipe, and no coloured border", function()
 		fw.eq(env.Display:GetWidth(), 64, "size")
 		fw.falsy(env.Display.Border:IsShown(), "border")
 		fw.eq(env.Display.Cooldown.NumbersHidden, false, "numbers hidden")
@@ -304,7 +304,7 @@ fw.describe("MiniLoseControl - options", function()
 	fw.it("applies the checkboxes", function()
 		FindCheckbox("Show numbers"):Click()
 		FindCheckbox("Show swipe"):Click()
-		FindCheckbox("Show border"):Click()
+		FindCheckbox("Coloured border"):Click()
 
 		fw.eq(env.Display.Cooldown.NumbersHidden, true, "numbers hidden")
 		fw.eq(env.Display.Cooldown.SwipeDrawn, false, "swipe drawn")
@@ -322,6 +322,21 @@ fw.describe("MiniLoseControl - options", function()
 		fw.eq(env.Display:GetHeight(), 100, "height")
 		fw.eq(fontSize, 50, "countdown size")
 		fw.eq(env.Display.Border.__color[1], 0.5, "border red")
+	end)
+
+	fw.it("keeps the silver border unless it is turned off", function()
+		local function Left()
+			return (env.Display.Icon:GetTexCoord())
+		end
+
+		fw.eq(Left(), 0, "by default")
+
+		FindCheckbox("Silver border"):Click()
+		fw.eq(env.Db.ShowSilverBorder, false, "saved setting")
+		fw.eq(Left(), 0.08, "off")
+
+		FindCheckbox("Silver border"):Click()
+		fw.eq(Left(), 0, "on again")
 	end)
 
 	fw.it("goes back to the defaults on reset", function()

@@ -3,14 +3,14 @@
 ## What it does
 
 Shows a single square icon while you are crowd controlled, with a cooldown swipe and
-a countdown number. There is no text label, and the border is off by default. It only
-tracks your own character.
+a countdown number. There is no text label. Blizzard's silver icon border is on by default,
+and a coloured border is off by default. It only tracks your own character.
 
 ## Facts
 
 | Item | Value |
 | --- | --- |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Author | Verz |
 | Interface versions (TOC) | 120107, 120105, 120100, 16001, 50504 |
 | Saved variables | MiniLoseControlDB |
@@ -39,8 +39,9 @@ combat, and it cannot be started during combat. Reset restores every setting and
 | --- | --- | --- | --- |
 | Show numbers | checkbox | on | The seconds left, sized to the icon. |
 | Show swipe | checkbox | on | The dark cooldown swipe. |
-| Show border | checkbox | off | A thin border around the icon. |
-| Border colour | colour swatch | black | Only visible when Show border is on. |
+| Silver border | checkbox | on | Keeps the silver border that is part of Blizzard's icon art. Off crops it away. Added in 1.1.0. |
+| Coloured border | checkbox | off | A thin border around the icon. Called Show border before 1.1.0. |
+| Border colour | colour swatch | black | Only visible when Coloured border is on. |
 | Hide Blizzard's alert | checkbox | on | Unticking it brings the alert back, unless it is turned off in the game's own options. |
 | Icon size | slider | 64 | 20 to 200. |
 

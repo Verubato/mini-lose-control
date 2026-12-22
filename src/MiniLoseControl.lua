@@ -12,6 +12,8 @@ local ALERT_DURATION = 1.5
 -- The cooldown can finish a frame before the clock reaches the end time.
 local END_TOLERANCE = 0.05
 local BORDER_THICKNESS = 2
+-- Wide enough to cut off the silver border that is part of the icon art.
+local ICON_TRIM = 0.08
 local COUNTDOWN_SCALE = 0.5
 local COUNTDOWN_COLOR = { R = 1, G = 0.82, B = 0 }
 -- The stun icon Blizzard previews its own alert with in Edit Mode.
@@ -225,7 +227,6 @@ local function CreateDisplay()
 
 	local icon = frame:CreateTexture(nil, "ARTWORK")
 	icon:SetAllPoints()
-	icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 
 	local cooldown = CreateFrame("Cooldown", addonName .. "Cooldown", frame, "CooldownFrameTemplate")
 	cooldown:SetAllPoints()
@@ -274,8 +275,10 @@ end
 ---Applies every setting to the icon.
 function addon:Refresh()
 	local color = db.BorderColor
+	local trim = db.ShowSilverBorder and 0 or ICON_TRIM
 
 	display:SetSize(db.IconSize, db.IconSize)
+	display.Icon:SetTexCoord(trim, 1 - trim, trim, 1 - trim)
 	display.Border:SetColorTexture(color.R, color.G, color.B, 1)
 	display.Border:SetShown(db.ShowBorder)
 	display.Cooldown:SetHideCountdownNumbers(not db.ShowNumbers)
