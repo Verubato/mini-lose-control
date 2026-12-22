@@ -1,0 +1,12 @@
+## Interface: 120107, 120105, 120100, 16001, 50504
+## Title: MiniLoseControl
+## Notes: Shows an icon when you are crowd controlled.
+## Category: Mini
+## Author: Verz
+## Version: 1.0.0
+## IconTexture: Interface\AddOns\MiniLoseControl\Icon.blp
+## SavedVariables: MiniLoseControlDB
+
+Libs\MiniFramework\MiniFramework.xml
+Config.lua
+MiniLoseControl.lua
