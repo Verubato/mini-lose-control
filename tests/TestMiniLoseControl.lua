@@ -143,11 +143,25 @@ fw.describe("MiniLoseControl - crowd control", function()
 		fw.eq(env.Display.Cooldown:GetCooldownDuration(), 0, "duration")
 	end)
 
-	fw.it("shows the icon without a countdown when the times are secret", function()
-		env.Add(1, { startTime = WowMock.MakeSecret(1), duration = WowMock.MakeSecret(6) })
+	fw.it("shows the countdown when the times are secret", function()
+		env.Add(1, { Secret = true, duration = 6 })
 
 		fw.truthy(env.Display:IsShown(), "icon")
-		fw.eq(env.Display.Cooldown:GetCooldownDuration(), 0, "duration")
+		fw.eq(env.Display.Cooldown.Timer, env.Effects[1].Timer, "timer")
+	end)
+
+	fw.it("shows the countdown of an alert when the times are secret", function()
+		env.Add(1, { Secret = true, duration = 6 })
+		env.Add(2, { Secret = true, duration = 4, priority = 9, displayType = Env.DisplayTypeAlert })
+
+		fw.eq(env.Display.Cooldown.Timer, env.Effects[2].Timer, "timer")
+	end)
+
+	fw.it("uses the plain times on a client without duration objects", function()
+		Build({ NoDurationObjects = true })
+		env.Add(1, { duration = 6 })
+
+		fw.eq(env.Display.Cooldown:GetCooldownDuration(), 6, "duration")
 	end)
 
 	fw.it("ignores an effect the player chose not to display", function()

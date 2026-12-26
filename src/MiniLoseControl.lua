@@ -57,24 +57,33 @@ local function HideIcon()
 	display:Hide()
 end
 
-local function Draw(texture, start, duration)
-	display.Icon:SetTexture(texture)
+---@return table? timer nil when the effect has no timer or the client has no duration objects
+local function GetTimer(index)
+	if not C_LossOfControl.GetActiveLossOfControlDuration or not display.Cooldown.SetCooldownFromDurationObject then
+		return nil
+	end
 
-	if start then
+	return C_LossOfControl.GetActiveLossOfControlDuration("player", index)
+end
+
+local function ShowEffect(index, data)
+	local start, duration, endTime = GetTiming(data)
+	-- Retail and WoW Forever keep these times secret, and only a duration object can still drive the cooldown.
+	local timer = GetTimer(index)
+
+	shownPriority = data.priority
+	shownEndTime = endTime
+	display.Icon:SetTexture(data.iconTexture)
+
+	if timer then
+		display.Cooldown:SetCooldownFromDurationObject(timer)
+	elseif start then
 		display.Cooldown:SetCooldown(start, duration)
 	else
 		display.Cooldown:Clear()
 	end
 
 	display:Show()
-end
-
-local function ShowEffect(data)
-	local start, duration, endTime = GetTiming(data)
-
-	shownPriority = data.priority
-	shownEndTime = endTime
-	Draw(data.iconTexture, start, duration)
 end
 
 local function ShowActive()
@@ -94,12 +103,14 @@ local function ShowActive()
 		return
 	end
 
-	ShowEffect(data)
+	ShowEffect(ACTIVE_INDEX, data)
 end
 
 local function ShowSample()
 	StopAlertTimer()
-	Draw(SAMPLE_ICON, GetTime(), SAMPLE_DURATION)
+	display.Icon:SetTexture(SAMPLE_ICON)
+	display.Cooldown:SetCooldown(GetTime(), SAMPLE_DURATION)
+	display:Show()
 end
 
 local function OutranksShown(data)
@@ -126,7 +137,7 @@ local function OnEffectAdded(index)
 	if data.displayType == DISPLAY_TYPE_ALERT then
 		if OutranksShown(data) then
 			StopAlertTimer()
-			ShowEffect(data)
+			ShowEffect(index, data)
 			alertTimer = C_Timer.NewTimer(ALERT_DURATION, ShowActive)
 		end
 

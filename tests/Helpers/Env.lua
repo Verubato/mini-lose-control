@@ -35,8 +35,14 @@ end
 ---@param cooldown table
 local function RecordCooldown(cooldown)
 	function cooldown:Clear()
+		self.Timer = nil
 		self.__cooldownStart = nil
 		self.__cooldownDuration = nil
+	end
+
+	function cooldown:SetCooldownFromDurationObject(timer)
+		self.Timer = timer
+		self.__cooldownDuration = timer:GetTotalDuration()
 	end
 
 	function cooldown:SetHideCountdownNumbers(hidden)
@@ -58,7 +64,7 @@ local function RecordCooldown(cooldown)
 	end
 end
 
----@param options { NoApi: boolean?, NoBlizzardAlert: boolean?, SavedVars: table? }?
+---@param options { NoApi: boolean?, NoDurationObjects: boolean?, NoBlizzardAlert: boolean?, SavedVars: table? }?
 ---@return table env
 function M.Build(options)
 	options = options or {}
@@ -78,7 +84,16 @@ function M.Build(options)
 		GetActiveLossOfControlData = function(index)
 			return env.Effects[index]
 		end,
+		GetActiveLossOfControlDuration = function(unit, index)
+			local effect = unit == "player" and env.Effects[index]
+
+			return effect and effect.Timer or nil
+		end,
 	}
+
+	if options.NoDurationObjects then
+		_G.C_LossOfControl.GetActiveLossOfControlDuration = nil
+	end
 
 	if options.NoApi then
 		_G.C_LossOfControl = nil
@@ -137,6 +152,14 @@ function M.Build(options)
 
 		if fields and fields.NoTimer then
 			effect.startTime, effect.timeRemaining, effect.duration = nil, nil, nil
+		else
+			effect.Timer = WowMock.MakeDuration(effect.duration)
+		end
+
+		if fields and fields.Secret then
+			effect.startTime = WowMock.MakeSecret(effect.startTime)
+			effect.timeRemaining = WowMock.MakeSecret(effect.timeRemaining)
+			effect.duration = WowMock.MakeSecret(effect.duration)
 		end
 
 		return effect
