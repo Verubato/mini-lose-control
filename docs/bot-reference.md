@@ -10,7 +10,7 @@ and a coloured border is off by default. It only tracks your own character.
 
 | Item | Value |
 | --- | --- |
-| Version | 1.1.0 |
+| Version | 1.1.1 |
 | Author | Verz |
 | Interface versions (TOC) | 120107, 120105, 120100, 16001, 50504 |
 | Saved variables | MiniLoseControlDB |
@@ -56,6 +56,7 @@ combat, and it cannot be started during combat. Reset restores every setting and
 
 | Symptom | Likely cause |
 | --- | --- |
+| No swipe or countdown on the icon | On retail and WoW Forever, versions before 1.1.1 could not show them. Update the addon, then check Show numbers and Show swipe are on. |
 | Cannot move the icon | Click Test in the options, then drag it. |
 | The icon only flashes for some effects | The game marks those effects as alerts. |
 | Blizzard's alert shows in Edit Mode | Expected. Edit Mode shows a sample of every element. |

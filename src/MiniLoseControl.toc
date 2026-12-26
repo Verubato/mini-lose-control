@@ -3,7 +3,7 @@
 ## Notes: Shows an icon when you are crowd controlled.
 ## Category: Mini
 ## Author: Verz
-## Version: 1.1.0
+## Version: 1.1.1
 ## IconTexture: Interface\AddOns\MiniLoseControl\Icon.blp
 ## SavedVariables: MiniLoseControlDB
 ## X-Curse-Project-ID: 1894491
